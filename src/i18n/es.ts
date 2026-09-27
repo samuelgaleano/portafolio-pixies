@@ -509,8 +509,8 @@ export const es = {
           entrego:
             'Concepto de campaña, estrategia de contenido (dos pilares: autoridad y alcance), parrilla mensual, copys, historias, reels y shorts, gestión de comunidad y reporte mensual de métricas.',
           canales: ['Instagram', 'TikTok', 'LinkedIn', 'YouTube Shorts', 'Facebook'],
-          lider: 'Isabela Torrenegra',
-          quien: 'Isabela crea la campaña, el contenido y la parrilla, y contesta la comunidad; Samuel fija la estrategia y mide.',
+          lider: 'Contenido y comunidad',
+          quien: 'El equipo de contenido crea la campaña, arma la parrilla y contesta la comunidad; growth fija la estrategia y mide.',
           limite: 'No garantizamos seguidores ni alcance — dependen del algoritmo. Garantizamos constancia, criterio y datos.',
         },
         {
@@ -522,8 +522,8 @@ export const es = {
           entrego:
             'Plan de medios, configuración de campañas, creatividades de rendimiento, costo de adquisición (CAC) y ROMI contra el margen real de cada producto.',
           canales: ['Meta', 'Google', 'LinkedIn', 'TikTok'],
-          lider: 'Samuel Galeano',
-          quien: 'Samuel (Growth Director) arma y optimiza la pauta; Isabela produce las piezas de rendimiento.',
+          lider: 'Growth y datos',
+          quien: 'Growth arma y optimiza la pauta; el equipo de contenido produce las piezas de rendimiento.',
           limite: 'No prometemos ROAS; proponemos objetivos y mostramos los datos cada semana.',
         },
         {
@@ -534,8 +534,8 @@ export const es = {
           paraQuien: 'Marcas que necesitan contar lo que hacen en video corto, cada semana.',
           entrego: 'Guion, producción, edición, motion y adaptaciones por formato; piezas gráficas alineadas con la identidad.',
           canales: ['Reel', 'Short', 'Historia', 'Carrusel', 'Banner'],
-          lider: 'Isabela Torrenegra',
-          quien: 'Isabela produce las piezas para redes; Edison dirige el arte; Content Hub las programa.',
+          lider: 'Contenido y comunidad',
+          quien: 'El equipo de contenido produce las piezas; dirección de marca define el arte; Content Hub las programa.',
           limite: 'Concepto aprobado → key visual aprobado → piezas. No se produce nada sin la aprobación anterior.',
         },
         {
@@ -546,8 +546,8 @@ export const es = {
           paraQuien: 'Empresas que quieren que las encuentren por lo que venden, incluidos los asistentes de IA.',
           entrego: 'Auditoría técnica y de contenido, arquitectura del sitio, datos estructurados (schema), llms.txt y visibilidad en respuestas de IA.',
           canales: ['Google', 'ChatGPT', 'Perplexity', 'Claude'],
-          lider: 'Samuel Galeano',
-          quien: 'Samuel, con el especialista de SEO del flujo de marketing.',
+          lider: 'Growth y datos',
+          quien: 'Growth, con el especialista de SEO del flujo de marketing.',
           limite: 'El posicionamiento es acumulativo: resultados en meses, no en días.',
         },
         {
@@ -559,8 +559,8 @@ export const es = {
           entrego:
             'Naming, logotipo, sistema visual, manual de marca, identidad digital y su aplicación física: papelería, señalización, avisos, piezas especiales.',
           canales: ['Impreso', 'Señalización', 'Digital'],
-          lider: 'Edison Galeano',
-          quien: 'Edison Galeano (Brand & Creative Director, +30 años de experiencia) diseña y produce.',
+          lider: 'Dirección de marca',
+          quien: 'Dirección de marca, con más de 30 años de oficio, diseña y produce.',
           limite: 'Diseño y producción: la pieza se fabrica e instala, no se entrega solo en PDF.',
         },
       ],
@@ -568,6 +568,10 @@ export const es = {
     // Dónde se aplica cada servicio (Samuel, 2026-09-22: "mostrar áreas de implementación de
     // servicios"): situaciones reales de cliente, qué servicios entran, quién responde y el
     // caso real cuando existe. Sin cifras.
+    // "lider" describe el FRENTE que responde (contenido, marca, growth), nunca una persona —
+    // mismo principio que en "frentes" del hero (Samuel, 2026-09-27: "no debe especificar
+    // nombres sino como equipo las labores en Creative"). Los nombres reales solo viven en
+    // `equipo`, que es la sección hecha para presentarlos.
     areas: {
       eyebrow: '/dónde-se-aplica',
       title: 'Dónde se aplica: seis situaciones típicas',
@@ -580,42 +584,42 @@ export const es = {
           title: 'Lanzar una marca o un producto',
           situacion: 'Hay algo nuevo que vender y todavía no existe cómo se ve ni cómo se cuenta.',
           servicios: ['Marca e identidad', 'Campaña de lanzamiento en redes', 'Pauta por datos'],
-          lider: 'Edison · Isabela · Samuel',
+          lider: 'Marca, contenido y growth',
           ejemplo: '',
         },
         {
           title: 'Presencia constante en redes',
           situacion: 'El negocio tiene que publicar cada semana y contestar a la gente, sin un equipo interno para hacerlo.',
           servicios: ['Campañas en redes y comunidad', 'Contenido y video'],
-          lider: 'Isabela',
+          lider: 'Contenido y comunidad',
           ejemplo: '',
         },
         {
           title: 'Vender directo con landing y pauta',
           situacion: 'Un producto concreto, un presupuesto y la necesidad de saber cuánto cuesta cada lead o venta.',
           servicios: ['Pauta por datos', 'Landing (Pixies Digital Web Design)', 'Medición servidor a servidor'],
-          lider: 'Samuel',
+          lider: 'Growth y datos',
           ejemplo: 'Xiaomi CarTech',
         },
         {
           title: 'Marca personal o empresa B2B en LinkedIn',
           situacion: 'Que a la persona o a la empresa la conozcan por lo que sabe hacer, para vender con estatus y no por precio.',
           servicios: ['Contenido y parrilla', 'SEO y visibilidad en respuestas de IA'],
-          lider: 'Isabela · Samuel',
+          lider: 'Contenido y growth',
           ejemplo: 'LinkedIn de Samuel',
         },
         {
           title: 'Sello, artista o proyecto creativo',
           situacion: 'Mucho material y poca estructura: hace falta un sistema de contenido que se sostenga semana a semana.',
           servicios: ['Estrategia y sistema de contenido', 'Video corto', 'Marca'],
-          lider: 'Isabela · Edison',
+          lider: 'Contenido y marca',
           ejemplo: 'Mamba Records',
         },
         {
           title: 'Identidad física: local, avisos, impresos',
           situacion: 'La marca tiene que verse igual de bien en la fachada, la señalización y el papel que en la pantalla.',
           servicios: ['Marca e identidad', 'Producción e instalación de piezas'],
-          lider: 'Edison',
+          lider: 'Dirección de marca',
           ejemplo: '',
         },
       ],
@@ -623,15 +627,15 @@ export const es = {
     metodo: {
       eyebrow: '/método',
       title: 'Seis fases, cada una con dueño',
-      intro: 'El mismo flujo para pauta y para software. Isabela lidera las fases de campaña y redes; nada se produce sin aprobar lo anterior.',
+      intro: 'El mismo flujo para pauta y para software. El equipo de contenido lidera las fases de campaña y redes; nada se produce sin aprobar lo anterior.',
       regla: 'No se produce nada sin aprobar lo anterior.',
       fases: [
-        { n: '01', title: 'Estrategia', dueno: 'Samuel', desc: 'Qué se vende, a quién y con qué margen.' },
-        { n: '02', title: 'Concepto', dueno: 'Isabela · Edison', desc: 'La idea de campaña (redes) y la idea de marca.' },
-        { n: '03', title: 'Key Visual', dueno: 'Edison', desc: 'La pieza madre de la que salen las demás.' },
-        { n: '04', title: 'Piezas', dueno: 'Isabela · Edison', desc: 'Copys, historias, reels y adaptaciones por formato y canal.' },
-        { n: '05', title: 'Parrilla y comunidad', dueno: 'Isabela', desc: 'Calendario, publicación y respuesta a la comunidad.' },
-        { n: '06', title: 'Medición', dueno: 'Samuel · Isabela', desc: 'CAC, costo por lead calificado y ROMI; métricas de cada red.' },
+        { n: '01', title: 'Estrategia', dueno: 'Growth', desc: 'Qué se vende, a quién y con qué margen.' },
+        { n: '02', title: 'Concepto', dueno: 'Contenido y marca', desc: 'La idea de campaña (redes) y la idea de marca.' },
+        { n: '03', title: 'Key Visual', dueno: 'Dirección de marca', desc: 'La pieza madre de la que salen las demás.' },
+        { n: '04', title: 'Piezas', dueno: 'Contenido y marca', desc: 'Copys, historias, reels y adaptaciones por formato y canal.' },
+        { n: '05', title: 'Parrilla y comunidad', dueno: 'Contenido y comunidad', desc: 'Calendario, publicación y respuesta a la comunidad.' },
+        { n: '06', title: 'Medición', dueno: 'Growth y contenido', desc: 'CAC, costo por lead calificado y ROMI; métricas de cada red.' },
       ],
     },
     equipo: {

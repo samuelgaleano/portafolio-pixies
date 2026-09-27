@@ -9,6 +9,10 @@ import { t } from '@/i18n';
 // formulario marcando de qué servicio viene (enlace estirado, el resto del texto sigue
 // seleccionable). Debajo se mantiene lo que ya había: canales, entrega, para quién, quién
 // responde y el límite honesto.
+// "lider"/"quien" describen el FRENTE que responde (contenido, marca, growth), nunca el
+// nombre de una persona (Samuel, 2026-09-27: "no debe especificar nombres sino como equipo
+// las labores en Creative"). Los nombres reales de Isabela y Edison solo aparecen en la
+// sección Equipo, hecha para presentarlos.
 export default function Servicios() {
   const { servicios } = t.marketing;
   return (

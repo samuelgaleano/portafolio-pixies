@@ -223,7 +223,18 @@ test('/marketing renderiza: hero, servicios, dónde se aplica, método, equipo, 
   await expect(page.locator('#servicios .cubo').first().locator('.cubo__ayuda')).toBeVisible();
   const cubo1 = page.locator('#servicios .cubo').first();
   await expect(cubo1).toContainText('Campañas en redes y comunidad');
-  await expect(cubo1.locator('.cubo__lider')).toContainText('Isabela Torrenegra');
+  // el "lo lidera" de cada servicio es el FRENTE (contenido, marca, growth), no una persona —
+  // los nombres reales solo viven en #equipo (2026-09-27: "no debe especificar nombres sino
+  // como equipo las labores en Creative")
+  await expect(cubo1.locator('.cubo__lider')).toContainText('Contenido y comunidad');
+  for (const nombre of ['Isabela', 'Edison', 'Samuel']) await expect(page.locator('#servicios')).not.toContainText(nombre);
+  // "Responde"/"dueño" describen el FRENTE, nunca una persona — ninguna de esas etiquetas
+  // puede ser (ni contener) un nombre propio. "LinkedIn de Samuel" en #areas es el NOMBRE de
+  // un caso real, no una atribución de labor, así que se comprueba por elemento, no por texto
+  // suelto de toda la sección.
+  const responden = await page.locator('#areas .area__lider').allTextContents();
+  for (const r of responden) for (const nombre of ['Isabela', 'Edison', 'Samuel']) expect(r).not.toContain(nombre);
+  for (const nombre of ['Isabela', 'Edison', 'Samuel']) await expect(page.locator('#metodo .grid')).not.toContainText(nombre);
   await expect(page.locator('#equipo .equipo__card').first()).toHaveClass(/equipo__card--lidera/);
   await expect(page.locator('#equipo .equipo__card').first()).toContainText('Isabela Torrenegra');
   await expect(page.locator('#equipo').getByText('Samuel Galeano')).toBeVisible();

@@ -2,7 +2,9 @@ import { t } from '@/i18n';
 
 // Método con dueño (marketing/CLAUDE.md, fases 3-9 del flujo real de Pixies Creative,
 // resumidas a 6 con responsable por fase — mismo patrón que la sección "Como se unen"
-// del mockup 15-final-ajustado.html).
+// del mockup 15-final-ajustado.html). El "dueño" es el FRENTE (growth, contenido, marca),
+// no una persona (Samuel, 2026-09-27: "no debe especificar nombres sino como equipo las
+// labores en Creative") — mismo principio que en Servicios y Áreas.
 export default function Metodo() {
   const { metodo } = t.marketing;
   return (
