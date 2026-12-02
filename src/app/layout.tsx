@@ -37,6 +37,14 @@ export const metadata: Metadata = {
     siteName: site.name,
   },
   twitter: { card: 'summary_large_image' },
+  // Vista previa grande y fragmentos sin tope: lo que Google y los asistentes de IA pueden mostrar.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  applicationName: site.name,
+  authors: [{ name: 'Samuel Galeano', url: `${site.url}/samuel` }],
   // Código de verificación HTML-tag de Search Console para https://www.pixiesdesigngroup.com
   // (propiedad dada de alta el 2026-09-14). No es un secreto: el propio método de verificación
   // consiste en publicarlo en el HTML, así que va literal en vez de por variable de entorno.

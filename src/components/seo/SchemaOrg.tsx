@@ -1,4 +1,4 @@
-import { site } from '@/data/site';
+import { site, servicios } from '@/data/site';
 import { projects } from '@/data/projects';
 import { apps, appPath } from '@/data/apps';
 
@@ -38,6 +38,31 @@ export default function SchemaOrg({ type, post, appSlug, article }: Props) {
     alternateName: 'Pixies',
     url: site.url,
     logo: `${site.url}/favicon.svg`,
+    description:
+      'Empresa de Bogotá con alcance global: Pixies Digital Web Design (páginas web, tiendas en línea, ERP, datos, IA y ciberseguridad) y Pixies Creative (campañas, publicidad pagada, contenido, SEO y marca).',
+    foundingDate: site.fundacion,
+    address: { '@type': 'PostalAddress', addressLocality: site.ciudad, addressCountry: site.pais },
+    areaServed: [{ '@type': 'Country', name: 'Colombia' }, 'Worldwide'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: site.whatsapp,
+      availableLanguage: ['es'],
+    },
+    knowsAbout: servicios.map((s) => s.nombre),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Servicios de Pixies Design Group',
+      itemListElement: servicios.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.nombre,
+          description: s.descripcion,
+          provider: { '@type': 'Organization', name: site.name, url: site.url },
+        },
+      })),
+    },
     founder: { '@type': 'Person', name: 'Samuel Galeano', jobTitle: 'Ingeniero de Sistemas' },
     subOrganization: site.divisiones.map((d) => ({
       '@type': 'Organization',
@@ -46,6 +71,14 @@ export default function SchemaOrg({ type, post, appSlug, article }: Props) {
       parentOrganization: { '@type': 'Organization', name: site.name, url: site.url },
     })),
     sameAs,
+  };
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+    inLanguage: 'es-CO',
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
   };
   const creativeWorks = projects
     .filter((p) => !p.name.startsWith('[COMPLETAR'))
@@ -99,7 +132,7 @@ export default function SchemaOrg({ type, post, appSlug, article }: Props) {
     type === 'person'
       ? person
       : type === 'organization'
-        ? [organization, ...creativeWorks]
+        ? [organization, website, ...creativeWorks]
         : type === 'softwareApplication'
           ? softwareApplication
           : type === 'article'

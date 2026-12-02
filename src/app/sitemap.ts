@@ -13,9 +13,9 @@ import { apps, appPath } from '@/data/apps';
 // varias veces desde entonces (reestructuración del grupo, ficha de aplicaciones, grafo de
 // contexto). Un lastmod que miente hacia atrás es tan malo como uno que miente "hoy" siempre.
 const LAST_CONTENT_CHANGE: Record<string, string> = {
-  '': '2026-09-23',
-  '/web': '2026-09-24',
-  '/marketing': '2026-09-22',
+  '': '2026-12-02', // JSON-LD: catálogo de servicios y WebSite
+  '/web': '2026-12-02', // + Gomez Alvis y ZORA en el catálogo
+  '/marketing': '2026-12-02', // JSON-LD: catálogo de servicios
   '/samuel': '2026-09-14',
   '/samuel/casos': '2026-09-14',
   '/samuel/posts': '2026-09-14',

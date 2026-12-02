@@ -54,7 +54,7 @@ export const categories: Category[] = [
   {
     id: 'catalogo',
     corto: 'Un e-commerce que venda',
-    evidencia: 'E-commerce · 2 vendiendo hoy',
+    evidencia: 'E-commerce y catálogos · 4 en producción',
     icono: ['01110','11111','10101','11111','01010'],
     heroLabel: 'e-commerce',
     title: 'Catálogo / E-commerce',

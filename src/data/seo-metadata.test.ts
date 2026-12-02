@@ -1,4 +1,7 @@
 import { describe, expect, test } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { projects } from './projects';
 import { escuchaProduct } from './escucha-comprendiendo';
 import { es } from '@/i18n/es';
 import { metadata as webMetadata } from '@/app/web/page';
@@ -30,5 +33,20 @@ describe('longitud de metadatos (auditoría SEO)', () => {
   test('el título y la meta-descripción de /web caben en un resultado de búsqueda', () => {
     expect((webMetadata.title as string).length).toBeLessThanOrEqual(60);
     expect((webMetadata.description as string).length).toBeLessThanOrEqual(TOPE_DESCRIPCION);
+  });
+});
+
+// Todo proyecto en producción debe estar en llms.txt (lo que leen los asistentes de IA) y traer
+// su captura: un sitio nuevo en el catálogo que no llega a /llms.txt es invisible para las IAs.
+describe('catálogo de proyectos y visibilidad para IA', () => {
+  const llms = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8');
+
+  test.each(projects.filter((p) => p.status === 'produccion'))('$name aparece en llms.txt', (p) => {
+    const host = new URL(p.liveUrl!).hostname.replace(/^www\./, '');
+    expect(llms).toContain(host);
+  });
+
+  test.each(projects.filter((p) => p.preview.src))('$name tiene su imagen de vista previa', (p) => {
+    expect(existsSync(join(process.cwd(), 'public', p.preview.src))).toBe(true);
   });
 });

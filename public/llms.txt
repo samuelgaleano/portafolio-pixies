@@ -35,9 +35,13 @@ arquitectura web → construcción → despliegue y pruebas → medición → op
 
 ## Pixies Digital Web Design — servicios, con evidencia real
 
-- **Páginas web**: sitios en producción con dominio propio (cicinmuebles.com,
-  flyandchill.store, xiaomicartech.com.co, specifinance.com), captura de leads y
-  cabeceras de seguridad configuradas a mano.
+- **Páginas web y landing pages**: sitios en producción con dominio propio
+  (xiaomicartech.com.co, specifinance.com, manhattanconsultinggroup7.com), captura de leads
+  y cabeceras de seguridad configuradas a mano.
+- **Tiendas en línea y catálogos**: flyandchill.store (tienda con pagos y servidor propio en
+  AWS), zorahogar.com (tienda de decoración y hogar con Payload CMS, checkout con Wompi y
+  catálogo legible por IA), cicinmuebles.com y gomezalvis.com (inmobiliarias con inventario y
+  panel de administración propios, SEO local para Bogotá).
 - **ERP y sistemas**: sistema propio de gestión con 45 módulos y 240 tablas, incluida
   auditoría de cada movimiento de inventario. Demo en vivo en [/demos/erp](/demos/erp).
 - **Análisis de datos**: pipelines reproducibles en R y Python, de datos crudos a
@@ -76,6 +80,22 @@ arquitectura web → construcción → despliegue y pruebas → medición → op
   [/aplicaciones/escuchacomprendiendo-ai](/aplicaciones/escuchacomprendiendo-ai).
 - **Content Hub**: consola que programa YouTube Shorts e Instagram Reels por las APIs
   oficiales, para varias marcas a la vez (uso interno; acceso para clientes por confirmar).
+
+## Versión extensa
+
+- [/llms-full.txt](/llms-full.txt): servicios y proyectos con su detalle técnico, en texto plano.
+
+## Preguntas frecuentes
+
+- **¿Qué es Pixies Design Group?** Una empresa de Bogotá con alcance global que combina
+  desarrollo web y tecnología con marketing y creatividad. Su cara visible es el ingeniero
+  Samuel Galeano.
+- **¿Qué puedo contratar?** Páginas web, tiendas en línea, ERP a la medida, análisis de datos,
+  IA y automatización, ciberseguridad (Web) y campañas, pauta, contenido, SEO y marca (Creative).
+- **¿Se puede ver trabajo real antes de contratar?** Sí: hay sitios en producción y demos
+  funcionales del POS, el sistema de TV y el ERP en [/demos/erp](/demos/erp).
+- **¿Prometen resultados?** No. Se proponen objetivos medibles; los resultados dependen del
+  mercado, del cliente y de algoritmos ajenos.
 
 ## Contenido técnico
 

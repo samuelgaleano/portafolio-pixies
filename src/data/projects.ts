@@ -133,6 +133,42 @@ export const projects: Project[] = [
     preview: { src: '/proyectos/cic-inmuebles.webp', alt: 'Plataforma CIC Inmuebles: apartamentos y casas en venta en Colombia' },
     featured: true,
   },
+  {
+    id: 'gomez-alvis-real-estate',
+    category: 'catalogo',
+    name: 'Gomez Alvis Real Estate',
+    tagline:
+      'Sitio de una inmobiliaria de Bogotá: catálogo de venta y arriendo con buscador por localidad y barrio, servicios y guías, y un panel donde el propio equipo publica sus inmuebles.',
+    bullets: [
+      'Next.js 16 + React 19 + Tailwind 4 con TypeScript. Los textos, servicios y guías viven en código; solo los inmuebles y los contactos son dinámicos, en Vercel Blob. Sin base de datos SQL: para el volumen real de la inmobiliaria sobraba.',
+      'SEO local por plantillas: una intención por URL, título y descripción por ruta, y las zonas solo se indexan cuando tienen inmuebles reales — una página sin oferta sería contenido delgado.',
+      'Datos estructurados (RealEstateAgent, RealEstateListing con su oferta, FAQPage, BreadcrumbList) emitidos desde el inventario; el sitemap solo lista URLs indexables y los filtros llevan noindex.',
+      'Panel con un único administrador por variables de entorno y escrituras con control de versión (ETag): dos personas editando a la vez no se pisan.',
+      'Analítica con consentimiento (Consent Mode, denegado por defecto), botón de WhatsApp con mensaje prellenado y pruebas automatizadas sobre indexación, marca y contenido.',
+    ],
+    stack: ['nextjs', 'react', 'typescript', 'tailwind', 'vercel'],
+    status: 'produccion',
+    liveUrl: 'https://www.gomezalvis.com/',
+    preview: { src: '/proyectos/gomez-alvis.webp', alt: 'Sitio de GOMEZ ALVIS Real Estate: inmobiliaria en Bogotá con apartamento en venta y buscador de inmuebles' },
+  },
+  {
+    id: 'zora-decoracion-hogar',
+    category: 'catalogo',
+    name: 'ZORA Decoración y Hogar',
+    tagline:
+      'Tienda en línea de menaje, decoración y sets de baño: catálogo por categorías, bolsa, checkout con Wompi y un panel donde la dueña administra productos, fotos, precios y pedidos.',
+    bullets: [
+      'Next.js 16 + React 19 + TypeScript con Payload CMS 3 embebido en /admin y Postgres: un solo despliegue, sin servicios sueltos que mantener.',
+      'El pedido se guarda antes de abrir el cobro con Wompi y el estado del pago lo decide el servidor (webhook firmado y conciliación), nunca la redirección del navegador: una URL armada a mano no marca nada como pagado.',
+      'Panel con roles, auditoría y segundo factor (TOTP) propio; la API pública del CMS queda cerrada y las cabeceras de seguridad configuradas a mano.',
+      'Envío con tarifa por ciudad y zona administrable desde el panel; los sets se venden completos, nunca por pieza suelta.',
+      'Visibilidad en buscadores e IAs: sitemap, feed de Google Merchant y llms.txt con el catálogo completo en texto plano para que un asistente de IA lo lea sin renderizar la página.',
+    ],
+    stack: ['nextjs', 'react', 'typescript', 'postgres', 'vercel'],
+    status: 'produccion',
+    liveUrl: 'https://www.zorahogar.com/',
+    preview: { src: '/proyectos/zora.webp', alt: 'Tienda ZORA Decoración y Hogar: portada con menaje de mesa y envío gratis por lanzamiento' },
+  },
 
   // F — Soluciones integrales empresariales
   {
