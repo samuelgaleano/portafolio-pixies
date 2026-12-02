@@ -10,7 +10,7 @@ import { site } from '@/data/site';
 export const metadata: Metadata = {
   title: 'Análisis Saber 11 (2015) en R — informe',
   description:
-    'De una base pública sucia del ICFES a un modelo: limpieza reproducible en R, brecha oficial/no-oficial y una regresión que explica el 87 % del puntaje de matemáticas.',
+    'De una base pública del ICFES a un modelo: limpieza reproducible en R, brecha oficial/no-oficial y una regresión que explica el 87 % del puntaje de matemáticas.',
   alternates: { canonical: '/proyectos/analisis-saber11' },
 };
 
