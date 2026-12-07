@@ -9,13 +9,15 @@ import Parallax from '@/components/fx/Parallax';
 
 const isReal = (v: string) => Boolean(v) && !v.startsWith('[COMPLETAR');
 
+// prefetch={false} en TODO el pie: sale en todas las páginas y Next precargaba cada enlace
+// visible (2 peticiones por enlace), gastando la cuota gratuita y disparando ráfagas.
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-line">
       {/* línea CTA grande (patrón de cierre; el formulario vive en #contacto) */}
       <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-baseline justify-between gap-4 px-4 pt-14 sm:px-6">
         <p className="font-display text-[clamp(1.5rem,3.2vw,2.5rem)] font-semibold text-ink">{t.footer.ctaLine}</p>
-        <Link
+        <Link prefetch={false}
           href="/#contacto"
           className="rounded-(--radius-s) press bg-signal px-5 py-2.5 font-semibold text-void transition hover:brightness-110"
         >
@@ -35,19 +37,19 @@ export default function Footer() {
             grupo-y-marketing (2026-09-21): las dos divisiones son los destinos principales; el
             ingeniero queda como enlace secundario (es el respaldo de Web, no un par del grupo). */}
         <nav aria-label={t.footer.navLabel} className="flex flex-col text-sm">
-          <Link href="/#inicio" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
+          <Link prefetch={false} href="/#inicio" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
             {t.footer.navHome}
           </Link>
-          <Link href="/web" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
+          <Link prefetch={false} href="/web" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
             Pixies Digital Web Design
           </Link>
-          <Link href="/marketing" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
+          <Link prefetch={false} href="/marketing" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
             Pixies Creative
           </Link>
-          <Link href="/samuel" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
+          <Link prefetch={false} href="/samuel" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
             {t.nav.engineer}
           </Link>
-          <Link href="/#contacto" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
+          <Link prefetch={false} href="/#contacto" className="flex min-h-11 items-center text-dim transition-colors hover:text-ink">
             {t.footer.navContact}
           </Link>
         </nav>
@@ -73,7 +75,7 @@ export default function Footer() {
           ) : (
             <>
               <Pending>{t.footer.pendingSocial}</Pending>
-              <Link href="/#contacto" className="text-pixel-soft hover:underline">
+              <Link prefetch={false} href="/#contacto" className="text-pixel-soft hover:underline">
                 {t.footer.writeUs}
               </Link>
             </>
@@ -83,13 +85,13 @@ export default function Footer() {
 
       {/* enlazado interno: cada servicio a un clic desde cualquier página */}
       <nav aria-label="Servicios" className="mx-auto w-full max-w-[1200px] px-4 pb-10 sm:px-6">
-        <Link href="/servicios" className="link-draw tap-pad font-mono text-xs text-ink">
+        <Link prefetch={false} href="/servicios" className="link-draw tap-pad font-mono text-xs text-ink">
           Todos los servicios →
         </Link>
         <ul className="mt-3 flex flex-wrap gap-x-5">
           {paginasServicio.map((p) => (
             <li key={p.slug}>
-              <Link href={rutaServicio(p)} className="flex min-h-11 items-center text-xs text-dim transition-colors hover:text-ink">
+              <Link prefetch={false} href={rutaServicio(p)} className="flex min-h-11 items-center text-xs text-dim transition-colors hover:text-ink">
                 {p.nombre}
               </Link>
             </li>

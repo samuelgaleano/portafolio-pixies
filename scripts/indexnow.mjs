@@ -1,15 +1,21 @@
 // Avisa a Bing, Yandex y demás buscadores de IndexNow de las URLs del sitemap, después de un
 // despliegue con contenido nuevo:  node scripts/indexnow.mjs
 // La clave NO es un secreto: el protocolo exige publicarla en public/<clave>.txt.
+import { readFile } from 'node:fs/promises';
+
 const SITIO = 'https://www.pixiesdesigngroup.com';
 const CLAVE = 'c8eb9977a92cf6aaa85a95b5fe86909b';
 
-const xml = await fetch(`${SITIO}/sitemap.xml`);
-if (!xml.ok) throw new Error(`sitemap.xml respondió ${xml.status}: no se envía nada`);
-const urlList = [...(await xml.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-
-const prueba = await fetch(`${SITIO}/${CLAVE}.txt`);
-if (!prueba.ok || (await prueba.text()).trim() !== CLAVE) throw new Error('la clave no está publicada todavía');
+// Las URLs salen del sitemap del sitio en vivo; si Vercel está retando a esta IP, se usa el
+// sitemap del último `npm run build` (mismas rutas). La clave la comprueba IndexNow por su lado.
+const vivo = await fetch(`${SITIO}/sitemap.xml`).catch(() => null);
+const xml = vivo?.ok
+  ? await vivo.text()
+  : (await readFile(new URL('../.next/server/app/sitemap.xml.body', import.meta.url), 'utf8'))
+      .replace(/<loc>https?:\/\/[^/<]+/g, `<loc>${SITIO}`);
+if (!vivo?.ok) console.log(`El sitio respondió ${vivo?.status ?? 'sin conexión'}: se usa el sitemap local`);
+const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (!urlList.length) throw new Error('sitemap sin URLs: no se envía nada');
 
 const r = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

@@ -16,11 +16,15 @@ const BUSCADORES_IA = [
   'Applebot-Extended',
 ];
 
+// /pos-demo y /erp-demo son proxies a los contenedores: no son contenido y cada rastreo gasta
+// transferencia del plan gratuito.
+const NO_RASTREAR = ['/api/', '/pos-demo', '/erp-demo'];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/api/'] },
-      { userAgent: BUSCADORES_IA, allow: ['/', '/llms.txt', '/llms-full.txt'], disallow: ['/api/'] },
+      { userAgent: '*', allow: '/', disallow: NO_RASTREAR },
+      { userAgent: BUSCADORES_IA, allow: ['/', '/llms.txt', '/llms-full.txt'], disallow: NO_RASTREAR },
     ],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,

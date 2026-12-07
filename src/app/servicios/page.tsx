@@ -42,7 +42,7 @@ export default function ServiciosPage() {
               .filter((p) => p.division === d.id)
               .map((p) => (
                 <li key={p.slug}>
-                  <Link href={rutaServicio(p)} className="block h-full rounded-(--radius-m) border border-line bg-surface p-5 transition-colors hover:border-pixel">
+                  <Link prefetch={false} href={rutaServicio(p)} className="block h-full rounded-(--radius-m) border border-line bg-surface p-5 transition-colors hover:border-pixel">
                     <h3 className="font-display text-lg font-semibold text-ink">{p.nombre}</h3>
                     <p className="mt-2 text-sm text-dim">{p.paraQuien}</p>
                   </Link>

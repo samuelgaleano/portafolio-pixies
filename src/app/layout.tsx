@@ -98,7 +98,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <Analytics />
-        <SpeedInsights />
+        {/* 10.000 eventos/mes compartidos por todo el equipo de Vercel: se muestrea la mitad */}
+        <SpeedInsights sampleRate={0.5} />
       </body>
     </html>
   );

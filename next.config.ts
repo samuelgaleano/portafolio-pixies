@@ -6,7 +6,13 @@ const POS_DEMO_ORIGIN = process.env.POS_DEMO_ORIGIN || 'http://localhost:8080';
 // Origen del backend del ERP dockerizado (mismo patrón que el POS). En local :8082.
 const ERP_DEMO_ORIGIN = process.env.ERP_DEMO_ORIGIN || 'http://localhost:8082';
 
+const UN_DIA = 86_400;
+
 const nextConfig: NextConfig = {
+  // Plan gratuito: 5.000 transformaciones de imagen al mes. El TTL por defecto de Next 16 es de
+  // 4 horas; con 31 días cada variante se transforma una vez, no varias veces al día.
+  images: { minimumCacheTTL: 31 * UN_DIA },
+
   // El contenido MDX se procesa con next-mdx-remote en runtime de build (lib/posts.ts),
   // no via @next/mdx: los posts viven en src/content/posts como archivos, no como rutas.
 
@@ -31,6 +37,12 @@ const nextConfig: NextConfig = {
   // exigirían una política amplia que da falsa seguridad; mejor las cabeceras de alto valor.
   async headers() {
     return [
+      // Sin esto, public/ sale con max-age=0 y el navegador revalida cada archivo en cada visita.
+      { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: `public, max-age=${365 * UN_DIA}, immutable` }] },
+      {
+        source: '/:carpeta(proyectos|audio|samuel)/:path*',
+        headers: [{ key: 'Cache-Control', value: `public, max-age=${7 * UN_DIA}, stale-while-revalidate=${30 * UN_DIA}` }],
+      },
       {
         // todas las rutas MENOS los proxies de demo (/pos-demo, /erp-demo): esos contenedores
         // traen sus propias cabeceras (el ERP, ISO 27001) y duplicarlas podría romper el iframe.

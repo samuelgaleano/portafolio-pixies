@@ -138,7 +138,7 @@ export default function PaginaServicioVista({ p }: { p: PaginaServicio }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {otros.map((o) => (
             <li key={o.slug}>
-              <Link href={rutaServicio(o)} className="inline-block rounded-(--radius-s) border border-line px-3 py-2 text-sm text-dim transition-colors hover:border-pixel hover:text-ink">
+              <Link prefetch={false} href={rutaServicio(o)} className="inline-block rounded-(--radius-s) border border-line px-3 py-2 text-sm text-dim transition-colors hover:border-pixel hover:text-ink">
                 {o.nombre}
               </Link>
             </li>
