@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { validateAudioFile, clampSegmentsToWindow, type TranscriptSegment } from '@/lib/escucha';
 import { createRateLimiter } from '@/lib/rate-limit';
+import { vieneDeOtroSitio } from '@/lib/same-site';
 
 // POST /api/escucha-demo/transcribe — primera etapa de la demo lite de escuchacomprendiendo.IA
 // (§ plan "productos propios"). Recibe un audio corto, lo transcribe con Groq (capa gratuita,
@@ -46,8 +47,8 @@ interface GroqTranscription {
 
 export async function POST(req: Request): Promise<NextResponse> {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+  if (vieneDeOtroSitio(req)) return NextResponse.json({ error: 'origen' }, { status: 403 });
   if (limiter.isLimited(ip)) return NextResponse.json({ error: 'rate' }, { status: 429 });
-  if (dailyCapExceeded()) return NextResponse.json({ error: 'cupo-diario' }, { status: 429 });
 
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
@@ -69,6 +70,8 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const valid = validateAudioFile({ size: audio.size, type: audio.type, name: audio.name });
   if (!valid.ok) return NextResponse.json({ error: 'validacion', detalle: valid.detalle }, { status: 400 });
+  // el cupo del día se descuenta solo por peticiones válidas: la basura no puede agotarlo
+  if (dailyCapExceeded()) return NextResponse.json({ error: 'cupo-diario' }, { status: 429 });
 
   const groqForm = new FormData();
   groqForm.set('file', audio, audio.name);
@@ -95,6 +98,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   return NextResponse.json({
     ok: true,
     durationSec: data.duration ?? segments.at(-1)?.end ?? 0,
-    transcript: { text: data.text, segments },
+    // el texto también se recorta a la ventana de la demo: no es un transcriptor gratis
+    transcript: { text: segments.map((s) => s.text.trim()).join(' '), segments },
   });
 }

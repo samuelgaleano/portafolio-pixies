@@ -5,7 +5,9 @@ dist/
 .astro/
 *.log
 .DS_Store
-.env*.local
+.env
+.env.*
+!.env.example
 .vercel
 next-env.d.ts
 *.tsbuildinfo

@@ -19,7 +19,8 @@ export function createRateLimiter(windowMs: number, maxPerWindow: number): RateL
       }
       const list = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
       list.push(now);
-      hits.set(ip, list);
+      // tope de marcas por IP: quien inunda no hace crecer el array sin fin
+      hits.set(ip, list.slice(-(maxPerWindow + 1)));
       return list.length > maxPerWindow;
     },
     reset(): void {

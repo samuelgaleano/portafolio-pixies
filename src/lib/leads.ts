@@ -26,6 +26,10 @@ const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
 export function validateLead(p: Partial<LeadPayload>): LeadValidation {
   const campos: string[] = [];
+  // un campo opcional que llega como array u objeto saltaba los topes de longitud
+  for (const c of ['empresa', 'mensaje', 'desde'] as const) {
+    if (p[c] !== undefined && typeof p[c] !== 'string') campos.push(c);
+  }
   const nombre = str(p.nombre).trim();
   if (nombre.length < 2 || nombre.length > 80) campos.push('nombre');
   const contacto = str(p.contacto).trim();
@@ -34,7 +38,7 @@ export function validateLead(p: Partial<LeadPayload>): LeadValidation {
   if (str(p.empresa).length > 120) campos.push('empresa');
   if (!PROJECT_TYPES.includes(str(p.tipoProyecto))) campos.push('tipoProyecto');
   if (str(p.mensaje).length > 1000) campos.push('mensaje');
-  return campos.length ? { ok: false, campos } : { ok: true };
+  return campos.length ? { ok: false, campos: [...new Set(campos)] } : { ok: true };
 }
 
 // Anti-inyección de fórmulas en Google Sheets. Todo lead termina en una celda de la hoja

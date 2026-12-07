@@ -21,6 +21,11 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({ error: 'validacion', campos: ['body'] }, { status: 400 });
   }
 
+  // null, un array o un primitivo no son un lead: 400, nunca un TypeError (500)
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    return NextResponse.json({ error: 'validacion', campos: ['body'] }, { status: 400 });
+  }
+
   // En Vercel la plataforma sobrescribe x-forwarded-for con la IP real (no spoofeable);
   // si algún día se autohospeda tras otro proxy, revisar esta cabecera.
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';

@@ -103,6 +103,9 @@ export function validateTranscriptForStructuring(v: unknown): EscuchaValidation 
     return { ok: false, detalle: 'transcript-invalido' };
   }
   if (!t.segments.every(isTranscriptSegment)) return { ok: false, detalle: 'transcript-invalido' };
+  // el tope de caracteres vale también para los segmentos (20 % de holgura por los espacios)
+  const total = (t.segments as TranscriptSegment[]).reduce((n, s) => n + s.text.length, 0);
+  if (total > MAX_TRANSCRIPT_CHARS * 1.2) return { ok: false, detalle: 'transcript-invalido' };
   return { ok: true };
 }
 

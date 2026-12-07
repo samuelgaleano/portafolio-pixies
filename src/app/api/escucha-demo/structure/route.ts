@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { validateTranscriptForStructuring, parseStructuredResponse, type TranscriptSegment } from '@/lib/escucha';
 import { createRateLimiter } from '@/lib/rate-limit';
+import { vieneDeOtroSitio } from '@/lib/same-site';
 
 // POST /api/escucha-demo/structure — segunda etapa de la demo lite (§ plan "productos
 // propios"). Recibe el transcript que ya devolvió /transcribe y lo estructura en conceptos,
@@ -15,9 +16,11 @@ export const runtime = 'nodejs';
 export const maxDuration = 25;
 
 const limiter = createRateLimiter(10 * 60_000, 6);
+const cupoDiario = createRateLimiter(24 * 60 * 60_000, 120);
 
 export function __resetRateLimit() {
   limiter.reset();
+  cupoDiario.reset();
 }
 
 // 2026-09-23 (Samuel): "transcribir y resumir lo hace Whisper y otras aplicaciones; quiero
@@ -67,6 +70,7 @@ interface GroqChatCompletion {
 
 export async function POST(req: Request): Promise<NextResponse> {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+  if (vieneDeOtroSitio(req)) return NextResponse.json({ error: 'origen' }, { status: 403 });
   if (limiter.isLimited(ip)) return NextResponse.json({ error: 'rate' }, { status: 429 });
 
   const apiKey = process.env.GROQ_API_KEY;
@@ -86,6 +90,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const valid = validateTranscriptForStructuring(transcript);
   if (!valid.ok) return NextResponse.json({ error: 'validacion', detalle: valid.detalle }, { status: 400 });
 
+  if (cupoDiario.isLimited('global')) return NextResponse.json({ error: 'cupo-diario' }, { status: 429 });
   const t = transcript as { text: string; segments: TranscriptSegment[] };
 
   const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -97,7 +102,11 @@ export async function POST(req: Request): Promise<NextResponse> {
       response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: JSON.stringify({ text: t.text, segments: t.segments }) },
+        // solo los tres campos conocidos: nada de propiedades extra hacia el proveedor
+        {
+          role: 'user',
+          content: JSON.stringify({ text: t.text, segments: t.segments.map(({ start, end, text }) => ({ start, end, text })) }),
+        },
       ],
     }),
     signal: AbortSignal.timeout(20_000),
