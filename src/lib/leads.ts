@@ -1,4 +1,5 @@
 import { categories } from '@/data/categories';
+import { es } from '@/i18n/es';
 
 // Captación de leads (plan F5 §2.2). Validación pura: se usa en el servidor
 // (frontera de confianza) y en el cliente (UX). Sin dependencias.
@@ -19,7 +20,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // teléfono: + opcional, 7–15 dígitos (se ignoran espacios, guiones y paréntesis)
 const isPhone = (v: string) => /^\+?\d{7,15}$/.test(v.replace(/[\s\-()]/g, ''));
 
-export const PROJECT_TYPES = [...categories.map((c) => c.projectType), 'Otro'];
+// Los servicios de Creative también son opciones del formulario: antes un cliente de marketing
+// solo podía elegir un tipo de proyecto web u "Otro".
+const TIPOS_CREATIVE = es.marketing.servicios.items.map((s) => s.title);
+export const PROJECT_TYPES = [...categories.map((c) => c.projectType), ...TIPOS_CREATIVE, 'Otro'];
 
 // La frontera recibe JSON arbitrario (curl): coercer a string antes de validar (M1).
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
@@ -64,5 +68,9 @@ export function buildWhatsAppUrl(numero: string, p: Pick<LeadPayload, 'nombre' |
 
 // Pre-selección del select según la sección de origen (§8). Orígenes genéricos → null.
 export function desdeToProjectType(desde: string): string | null {
-  return categories.find((c) => c.id === desde)?.projectType ?? null;
+  return (
+    categories.find((c) => c.id === desde)?.projectType ??
+    es.marketing.servicios.items.find((s) => s.desde === desde)?.title ??
+    null
+  );
 }

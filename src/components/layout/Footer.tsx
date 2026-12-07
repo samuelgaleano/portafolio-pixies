@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { t } from '@/i18n';
 import { site } from '@/data/site';
+import { paginasServicio, rutaServicio } from '@/data/servicios-paginas';
 import Pending from '@/components/ui/Pending';
 import LiveStatus from '@/components/fx/LiveStatus';
 import PixelGlyph from '@/components/ui/PixelGlyph';
@@ -79,6 +80,22 @@ export default function Footer() {
           )}
         </div>
       </div>
+
+      {/* enlazado interno: cada servicio a un clic desde cualquier página */}
+      <nav aria-label="Servicios" className="mx-auto w-full max-w-[1200px] px-4 pb-10 sm:px-6">
+        <Link href="/servicios" className="link-draw tap-pad font-mono text-xs text-ink">
+          Todos los servicios →
+        </Link>
+        <ul className="mt-3 flex flex-wrap gap-x-5">
+          {paginasServicio.map((p) => (
+            <li key={p.slug}>
+              <Link href={rutaServicio(p)} className="flex min-h-11 items-center text-xs text-dim transition-colors hover:text-ink">
+                {p.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {/* barra de estado viva (spec capa-viva: reloj BOG + disponibilidad) */}
       <div className="border-t border-line/60">

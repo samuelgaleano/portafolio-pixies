@@ -1,6 +1,7 @@
 import { site, servicios } from '@/data/site';
 import { projects } from '@/data/projects';
 import { categories } from '@/data/categories';
+import { paginasServicio, rutaServicio } from '@/data/servicios-paginas';
 
 // Versión extensa de /llms.txt para asistentes de IA: servicios y proyectos reales en texto
 // plano, generada desde los mismos datos que pintan el sitio (no se desfasa del portafolio).
@@ -36,6 +37,10 @@ export function GET() {
     '## Pixies Creative — servicios',
     '',
     ...lineasServicios('creative'),
+    '',
+    '## Páginas de cada servicio',
+    '',
+    ...paginasServicio.map((p) => `- [${p.nombre}](${site.url}${rutaServicio(p)}): ${p.descripcion}`),
     '',
     '## Proyectos reales en producción o con demo en vivo',
     '',

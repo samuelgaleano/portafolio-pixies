@@ -14,11 +14,13 @@ const emailReady = !site.email.startsWith('[COMPLETAR');
 const inputCls =
   'w-full rounded-(--radius-s) border border-line bg-surface px-4 py-3 text-ink placeholder:text-dim/70 focus:border-pixel focus:outline-none';
 
-export default function LeadForm() {
+// `origen` y `tipoInicial` los fijan las páginas de servicio: ahí ya se sabe qué quiere la
+// persona y no depende de en qué hizo clic antes.
+export default function LeadForm({ origen: origenFijo, tipoInicial }: { origen?: string; tipoInicial?: string } = {}) {
   const [nombre, setNombre] = useState('');
   const [contacto, setContacto] = useState('');
   const [empresa, setEmpresa] = useState('');
-  const [tipoProyecto, setTipoProyecto] = useState('');
+  const [tipoProyecto, setTipoProyecto] = useState(tipoInicial ?? '');
   const [mensaje, setMensaje] = useState('');
   const [website, setWebsite] = useState(''); // honeypot
   const [desde, setDesde] = useState('directo');
@@ -29,13 +31,13 @@ export default function LeadForm() {
   // Diferida al próximo tick: sin setState síncrono en el effect (react-hooks/set-state-in-effect).
   useEffect(() => {
     const id = setTimeout(() => {
-      const origen = sessionStorage.getItem('pixies-desde') ?? 'directo';
+      const origen = origenFijo ?? sessionStorage.getItem('pixies-desde') ?? 'directo';
       setDesde(origen);
-      const tipo = desdeToProjectType(origen);
+      const tipo = tipoInicial ?? desdeToProjectType(origen);
       if (tipo) setTipoProyecto(tipo);
     }, 0);
     return () => clearTimeout(id);
-  }, []);
+  }, [origenFijo, tipoInicial]);
 
   const err = (campo: string) => campos.includes(campo);
 

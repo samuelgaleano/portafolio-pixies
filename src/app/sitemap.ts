@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/posts';
 import { site } from '@/data/site';
 import { apps, appPath } from '@/data/apps';
+import { paginasServicio, rutaServicio } from '@/data/servicios-paginas';
 
 // Señal estable para crawlers: fecha REAL del último cambio de contenido por ruta, no "cada
 // build" — un lastmod que cambia en cada despliegue (aunque solo se tocó CSS) es la señal
@@ -36,9 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/samuel/posts',
     '/proyectos/analisis-saber11',
     ...apps.map((a) => appPath(a.slug)),
+    '/servicios',
+    ...paginasServicio.map(rutaServicio),
   ].map((path) => ({
     url: `${site.url}${path}`,
-    lastModified: new Date(LAST_CONTENT_CHANGE[path] ?? posts[0]!.pubDate),
+    lastModified: new Date(
+      LAST_CONTENT_CHANGE[path] ?? (path.includes('/servicios') ? '2026-12-07' : posts[0]!.pubDate),
+    ),
   }));
   const postEntries = posts.map((p) => ({
     url: `${site.url}/samuel/posts/${p.slug}`,

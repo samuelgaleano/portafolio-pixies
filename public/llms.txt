@@ -81,6 +81,21 @@ arquitectura web → construcción → despliegue y pruebas → medición → op
 - **Content Hub**: consola que programa YouTube Shorts e Instagram Reels por las APIs
   oficiales, para varias marcas a la vez (uso interno; acceso para clientes por confirmar).
 
+## Páginas por servicio
+
+- [/servicios](/servicios): índice de todos los servicios.
+- [/web/servicios/paginas-web](/web/servicios/paginas-web): Páginas web y landing pages.
+- [/web/servicios/tiendas-en-linea](/web/servicios/tiendas-en-linea): Tiendas en línea y catálogos.
+- [/web/servicios/erp-a-la-medida](/web/servicios/erp-a-la-medida): ERP y sistemas a la medida.
+- [/web/servicios/analisis-de-datos](/web/servicios/analisis-de-datos): Análisis y visualización de datos.
+- [/web/servicios/ia-y-automatizacion](/web/servicios/ia-y-automatizacion): IA y automatización.
+- [/web/servicios/ciberseguridad](/web/servicios/ciberseguridad): Ciberseguridad de aplicaciones.
+- [/marketing/servicios/redes-sociales](/marketing/servicios/redes-sociales): Campañas en redes y comunidad.
+- [/marketing/servicios/publicidad-pagada](/marketing/servicios/publicidad-pagada): Publicidad pagada.
+- [/marketing/servicios/contenido-y-video](/marketing/servicios/contenido-y-video): Contenido y video.
+- [/marketing/servicios/seo](/marketing/servicios/seo): SEO y contenidos.
+- [/marketing/servicios/marca-e-identidad](/marketing/servicios/marca-e-identidad): Marca e identidad.
+
 ## Versión extensa
 
 - [/llms-full.txt](/llms-full.txt): servicios y proyectos con su detalle técnico, en texto plano.
