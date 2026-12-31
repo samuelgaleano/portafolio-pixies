@@ -42,7 +42,7 @@ export const categories: Category[] = [
   {
     id: 'erp',
     corto: 'Un ERP que organice mi pyme',
-    evidencia: 'ERP · 45 módulos, con demo en vivo',
+    evidencia: 'ERP · 240 tablas, con demo en vivo',
     icono: ['11011','11011','00000','11011','11011'],
     heroLabel: 'erp a medida',
     title: 'Sistema ERP',

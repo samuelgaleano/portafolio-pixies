@@ -172,7 +172,7 @@ test('catálogo oprimible: la tarjeta entera y la fila del menú llevan a su des
   const fila = page.locator('.catalogo-item').filter({ hasText: 'ERP que organice mi pyme' }).first();
   await expect(fila).toHaveAttribute('href', '#erp');
   // la evidencia NOMBRA la solución y cuánto de ella existe, no un conteo suelto (2026-09-23)
-  await expect(fila.locator('.catalogo-item__evidencia')).toContainText('ERP · 45 módulos');
+  await expect(fila.locator('.catalogo-item__evidencia')).toContainText('ERP · 240 tablas');
   // elementFromPoint usa coordenadas de VIEWPORT: hay que dejar la fila EN EL CENTRO (si
   // no, el punto cae fuera del viewport o debajo del header fijo y devuelve el logo). El
   // sitio tiene `scroll-behavior: smooth`, así que el salto va en 'instant': con el suave,

@@ -13,11 +13,11 @@ export interface ProjectStory {
 // de ingeniería que lo definió (la parte que no se ve en una tarjeta).
 export const stories: ProjectStory[] = [
   {
-    projectName: 'El ERP que corre una operación (ISO 27001)',
+    projectName: 'Un ERP a medida: producción, comercial y almacén en un solo sistema',
     category: 'erp',
-    role: 'Diseñé la arquitectura completa y lo construí módulo a módulo contra la operación real.',
+    role: 'Diseñé la arquitectura y lo construí módulo a módulo.',
     decision:
-      'Puse las reglas críticas (numeración, stock, permisos) en la base de datos, no en el cliente: así ningún error de UI puede corromper la operación. Y la seguridad se trabajó para pasar auditoría, no para aparentar.',
+      'La numeración de cotizaciones y órdenes y la protección contra stock negativo las puse en triggers de la base de datos, y los roles se validan en el servidor: así esas reglas no dependen de la interfaz.',
   },
   {
     projectName: 'Saber 11: del CSV sucio al modelo',

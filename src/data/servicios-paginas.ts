@@ -142,7 +142,7 @@ const web: PaginaServicio[] = [
       'Integraciones con lo que la empresa ya usa',
     ],
     evidencia: [
-      { texto: 'Demo en vivo del ERP (45 módulos, datos ficticios)', href: '/demos/erp' },
+      { texto: 'Demo en vivo del ERP (240 tablas, datos ficticios)', href: '/demos/erp' },
       { texto: 'Demo en vivo del punto de venta para restaurantes', href: '/demos/pos' },
       { texto: 'Artículo: las tablas del ERP que solo guardan quién tocó qué', href: '/samuel/posts/erp-tablas-de-historial' },
     ],

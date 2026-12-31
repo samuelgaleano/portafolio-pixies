@@ -42,8 +42,8 @@ arquitectura web → construcción → despliegue y pruebas → medición → op
   AWS), zorahogar.com (tienda de decoración y hogar con Payload CMS, checkout con Wompi y
   catálogo legible por IA), cicinmuebles.com y gomezalvis.com (inmobiliarias con inventario y
   panel de administración propios, SEO local para Bogotá).
-- **ERP y sistemas**: sistema propio de gestión con 45 módulos y 240 tablas, incluida
-  auditoría de cada movimiento de inventario. Demo en vivo en [/demos/erp](/demos/erp).
+- **ERP y sistemas**: sistema de gestión con 240 tablas y 39 vistas, con registro de
+  las entradas y salidas de inventario. Demo en vivo en [/demos/erp](/demos/erp), con datos ficticios.
 - **Análisis de datos**: pipelines reproducibles en R y Python, de datos crudos a
   informe final, sin pasos manuales ([/proyectos/analisis-saber11](/proyectos/analisis-saber11)).
 - **IA y automatización**: productos propios como escuchacomprendiendo.IA (transcripción

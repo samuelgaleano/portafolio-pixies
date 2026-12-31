@@ -1,5 +1,5 @@
-// Recorrido guiado del ERP (§12.A: scrollytelling). El ERP es software privado de
-// operación de un cliente; aquí se muestra la DEMO con marca ficticia ("Corporación
+// Recorrido guiado del ERP (§12.A: scrollytelling). El código del ERP es privado y
+// aquí se muestra la DEMO con marca ficticia ("Corporación
 // Andina") y datos ficticios — sin PII real. Cada paso lleva una captura real de esa
 // demo por sección. repoUrl vacío a propósito (repo privado).
 import type { TechId } from './tech';
@@ -28,14 +28,14 @@ export interface ErpTour {
 export const erpTour: ErpTour = {
   name: 'Sistema Integrado de Gestión Empresarial',
   tagline:
-    'Un ERP a medida que corre la operación completa de una empresa industrial: 45 módulos sobre ~240 tablas, de la cotización al despacho. Construido módulo a módulo contra la operación real, con 2FA y seguridad endurecida bajo auditoría ISO/IEC 27001.',
-  repoUrl: '', // software privado de operación de un cliente — sin repo público
+    'Un ERP a medida sobre 240 tablas y 39 vistas, de la cotización al despacho. Lo construí módulo a módulo, con permisos por módulo y 2FA opcional.',
+  repoUrl: '', // repo privado, sin enlace público
   // Demo embebida: la página /demos/erp gatea el iframe con NEXT_PUBLIC_ERP_DEMO=on (+ ERP_DEMO_ORIGIN).
   // El enlace va SIEMPRE (Samuel r20): así las partes del ERP son oprimibles hacia el demo; si el
   // contenedor no está conectado, la página muestra un aviso amigable de "demo en preparación".
   demoUrl: '/demos/erp',
   stack: ['php', 'mysql', 'javascript'],
-  modules: ['Producción', 'Comercial', 'Almacén', 'Compras', 'Calidad', 'RRHH', 'Auditoría', 'ISO 27001'],
+  modules: ['Producción', 'Comercial', 'Almacén', 'Compras', 'Calidad', 'RRHH', 'Auditoría'],
   problemLead: 'Tu operación vive en Excels que no se hablan.',
   problemPoints: [
     'Gerencia se entera de los problemas cuando ya explotaron.',
@@ -46,11 +46,11 @@ export const erpTour: ErpTour = {
   problem: 'Cada área trabaja en su archivo y nadie ve el conjunto: se decide a ciegas.',
   solutionLead: 'Un solo sistema corre todo.',
   solution:
-    'De la cotización a la factura y de la orden de producción al despacho, con permisos por rol y trazabilidad de cada cambio — seguridad endurecida para pasar auditoría de verdad, no para aparentar.',
+    'De la cotización a la factura y de la orden de producción al despacho, con permisos por rol y kardex de entradas y salidas de inventario.',
   benefits: [
-    { k: '45 módulos', v: 'una operación completa en un lugar' },
-    { k: '~240 tablas', v: 'trazabilidad e historial de cada cambio' },
-    { k: 'ISO/IEC 27001', v: 'seguridad auditada con evidencia' },
+    { k: '30+ módulos', v: 'producción, comercial, almacén y compras en un lugar' },
+    { k: '240 tablas', v: 'con 39 vistas y 331 llaves foráneas' },
+    { k: '2FA opcional', v: 'verificación en dos pasos con TOTP' },
     { k: 'Permisos por rol', v: 'cada quien ve y hace solo lo suyo' },
   ],
   steps: [
@@ -68,7 +68,7 @@ export const erpTour: ErpTour = {
       title: 'Producción y Gantt',
       business:
         'Cada pedido se vuelve una orden de producción con fechas, áreas y responsables en un Gantt vivo. El jefe de planta ve qué se retrasa ANTES de que el cliente llame, y cada avance queda trazado por área y operario — con un portal aparte para que el operario reporte desde el piso.',
-      tech: '~240 tablas InnoDB con 331 llaves foráneas y 53 triggers; los consecutivos de orden se administran de forma transaccional para no duplicar folios bajo concurrencia.',
+      tech: '240 tablas InnoDB con 331 llaves foráneas y 53 triggers. Los consecutivos de cotización y de orden de pedido los generan triggers, y el número de orden tiene llave única.',
       screenshot: '/proyectos/erp/produccion.webp',
       alt: 'Módulo de producción con diagrama de Gantt y las órdenes de producción activas',
     },
@@ -85,8 +85,8 @@ export const erpTour: ErpTour = {
       id: 'almacen',
       title: 'Almacén e inventario',
       business:
-        'Se acaba el "creí que había": entradas, salidas, conversiones y solicitudes dejan rastro, así el stock del sistema ES el stock real. Producción pide material desde su módulo y almacén despacha con soporte — sin faltantes sorpresa ni compras dobles.',
-      tech: 'Subida de archivos validada por tipo real (bytes) + nombre aleatorio con PHP deshabilitado en la carpeta de subidas; ~25 tablas *_historial para auditar cada movimiento de stock.',
+        'Se acaba el "creí que había": entradas, salidas, conversiones y solicitudes dejan rastro, y el kardex guarda el stock antes y después. Producción pide material desde su módulo y almacén despacha con soporte — sin faltantes sorpresa ni compras dobles.',
+      tech: 'El kardex guarda cada entrada y salida con el stock antes y después y la fecha. Al crear una salida de almacén, la fila del material se bloquea (FOR UPDATE) dentro de la transacción. En todo el sistema hay 20 tablas *_historial.',
       screenshot: '/proyectos/erp/almacen.webp',
       alt: 'Módulo de almacén con control de inventario, entradas, salidas y solicitudes',
     },
@@ -94,8 +94,8 @@ export const erpTour: ErpTour = {
       id: 'auditoria',
       title: 'Auditoría y seguridad',
       business:
-        'La respuesta a "¿quién hizo esto?": cada acceso, cambio de precio y acción admin queda con usuario, IP y fecha, exportable a CSV. La empresa pasa controles ISO/IEC 27001 con evidencia, no con promesas — y los permisos por rol evitan el problema de raíz.',
-      tech: 'Login por sesión con bcrypt, 2FA TOTP opcional con secreto cifrado AES-256-GCM, CSRF centralizado, CORS con lista blanca y cabeceras CSP/HSTS; endurecido bajo ISO/IEC 27001:2022.',
+        'La respuesta a "¿quién hizo esto?": cada acceso queda con IP y fecha, las acciones sobre usuarios con quién las hizo, y cada cambio de precio base con el valor anterior y el nuevo. El registro de accesos se exporta a CSV, y los permisos por rol limitan quién puede hacer qué.',
+      tech: 'Login por sesión con bcrypt, 2FA TOTP opcional con secreto cifrado AES-256-GCM, CSRF centralizado, CORS con lista blanca y cabeceras CSP/HSTS.',
       screenshot: '/proyectos/erp/auditoria.webp',
       alt: 'Panel de auditoría general del ERP: registro de accesos, eventos de seguridad y tendencia',
     },
