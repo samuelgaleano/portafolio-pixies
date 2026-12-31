@@ -167,6 +167,33 @@ function parseGrafo(rawNodos: unknown, rawVinculos: unknown): { nodos: EscuchaNo
   return { nodos, vinculos };
 }
 
+// El modelo puede devolver un segundo que no está en la transcripción. Cada cita se ajusta al
+// inicio real de un segmento (tolera el redondeo, 12.4 por 12.42) y la que no cae en ninguno se
+// descarta. Un ítem que se queda sin ninguna de las que traía pasa a "incierto".
+const TOLERANCIA_CITA = 0.5;
+const LISTAS_CITADAS = ['conceptos', 'decisiones', 'tareas', 'riesgos', 'noSeSabe'] as const;
+
+export function descartarCitasInventadas(structured: EscuchaStructured, segments: TranscriptSegment[]): EscuchaStructured {
+  const inicioReal = (c: number) => {
+    let mejor: number | undefined;
+    for (const { start } of segments) {
+      const d = Math.abs(start - c);
+      if (d <= TOLERANCIA_CITA && (mejor === undefined || d < Math.abs(mejor - c))) mejor = start;
+    }
+    return mejor;
+  };
+  const revisar = (item: EscuchaCitedItem): EscuchaCitedItem => {
+    const citas = [...new Set(item.citas.map(inicioReal).filter((c): c is number => c !== undefined))];
+    return { ...item, citas, ...(item.citas.length && !citas.length ? { certeza: 'incierto' as const } : {}) };
+  };
+  const areas = structured.areas.map((area) => {
+    const out = { ...area };
+    for (const k of LISTAS_CITADAS) out[k] = area[k].map(revisar);
+    return out;
+  });
+  return { ...structured, areas };
+}
+
 // Parseo defensivo de la respuesta del LLM: nunca confiar en que devolvió JSON válido con
 // la forma exacta pedida — un modelo puede alucinar un campo faltante o un tipo distinto.
 export function parseStructuredResponse(raw: string): EscuchaStructured | null {

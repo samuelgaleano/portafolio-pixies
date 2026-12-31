@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { validateTranscriptForStructuring, parseStructuredResponse, type TranscriptSegment } from '@/lib/escucha';
+import {
+  validateTranscriptForStructuring,
+  parseStructuredResponse,
+  descartarCitasInventadas,
+  type TranscriptSegment,
+} from '@/lib/escucha';
 import { createRateLimiter } from '@/lib/rate-limit';
 import { vieneDeOtroSitio } from '@/lib/same-site';
 
@@ -122,5 +127,5 @@ export async function POST(req: Request): Promise<NextResponse> {
   const structured = parseStructuredResponse(raw);
   if (!structured) return NextResponse.json({ error: 'proveedor' }, { status: 502 });
 
-  return NextResponse.json({ ok: true, structured });
+  return NextResponse.json({ ok: true, structured: descartarCitasInventadas(structured, t.segments) });
 }

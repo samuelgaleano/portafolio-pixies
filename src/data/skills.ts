@@ -80,7 +80,6 @@ export const skillDomains: SkillDomain[] = [
     items: [
       { name: 'Agentes con skills', depth: 'produccion', note: 'pipelines estructurados' },
       { name: 'Integración de LLMs', depth: 'produccion' },
-      { name: 'RAG / embeddings', depth: 'solido' },
       { name: 'API de Anthropic (Claude)', depth: 'solido' },
     ],
   },

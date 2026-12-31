@@ -3,6 +3,7 @@ import {
   validateAudioFile,
   validateTranscriptForStructuring,
   clampSegmentsToWindow,
+  descartarCitasInventadas,
   parseStructuredResponse,
 } from './escucha';
 
@@ -264,5 +265,34 @@ describe('parseStructuredResponse · grafo y certeza', () => {
     const conceptos = parseStructuredResponse(raw)?.areas[0]?.conceptos;
     expect(conceptos?.[0]?.certeza).toBe('incierto');
     expect(conceptos?.[1]?.certeza).toBeUndefined();
+  });
+});
+
+describe('descartarCitasInventadas', () => {
+  const segments = [
+    { start: 0, end: 4, text: 'a' },
+    { start: 12.42, end: 15, text: 'b' },
+  ];
+  const conCitas = (citas: number[], certeza: 'afirmado' | 'implicito' = 'afirmado') => ({
+    resumen: 'r',
+    areas: [{ nombre: 'n', conceptos: [{ texto: 'c', citas, certeza }], decisiones: [], tareas: [], riesgos: [], noSeSabe: [] }],
+  });
+  const primero = (citas: number[], certeza?: 'afirmado' | 'implicito') =>
+    descartarCitasInventadas(conCitas(citas, certeza), segments).areas[0].conceptos[0];
+
+  test('conserva las que coinciden con el inicio de un segmento y quita las demás', () => {
+    expect(primero([0, 99])).toEqual({ texto: 'c', citas: [0], certeza: 'afirmado' });
+  });
+
+  test('una cita redondeada se ajusta al inicio real del segmento, sin repetirla', () => {
+    expect(primero([12.4, 12.42]).citas).toEqual([12.42]);
+  });
+
+  test('si todas eran inventadas, el ítem queda como incierto', () => {
+    expect(primero([7, 33], 'implicito')).toEqual({ texto: 'c', citas: [], certeza: 'incierto' });
+  });
+
+  test('un ítem que venía sin citas no cambia', () => {
+    expect(primero([])).toEqual({ texto: 'c', citas: [], certeza: 'afirmado' });
   });
 });

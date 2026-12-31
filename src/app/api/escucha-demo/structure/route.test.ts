@@ -25,7 +25,13 @@ function req(transcript: unknown, ip = '1.2.3.4') {
   });
 }
 
-const transcript = { text: 'hola mundo', segments: [{ start: 0, end: 2, text: 'hola mundo' }] };
+const transcript = {
+  text: 'hola mundo',
+  segments: [
+    { start: 0, end: 1.2, text: 'hola' },
+    { start: 1.2, end: 2, text: 'mundo' },
+  ],
+};
 
 beforeEach(() => {
   vi.stubEnv('GROQ_API_KEY', 'gsk_test');
@@ -46,6 +52,12 @@ describe('POST /api/escucha-demo/structure', () => {
     const f = fetch as ReturnType<typeof vi.fn>;
     expect(f).toHaveBeenCalledTimes(1);
     expect(f.mock.calls[0][0]).toBe('https://api.groq.com/openai/v1/chat/completions');
+  });
+
+  test('una cita a un segundo que no está en la transcripción no sale en la respuesta', async () => {
+    const res = await POST(req({ text: 'hola', segments: [{ start: 0, end: 2, text: 'hola' }] }));
+    const body = await res.json();
+    expect(body.structured.areas[0].conceptos[0]).toEqual({ texto: 'c1', citas: [], certeza: 'incierto' });
   });
 
   test('transcript inválido (fabricado, sin text) → 400, no llama a Groq', async () => {

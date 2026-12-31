@@ -41,7 +41,7 @@ export const deployments: Deployment[] = [
   {
     title: 'IA y agentes que ejecutan',
     detail:
-      'Integraciones con la API de Claude (Anthropic) y OpenAI, agentes con skills y RAG sobre embeddings: sistemas que ejecutan procesos reales de punta a punta, no demos de chat.',
+      'Integraciones con la API de Claude (Anthropic) y OpenAI, y agentes con skills: sistemas que ejecutan procesos reales de punta a punta, no demos de chat.',
     tag: 'Claude · OpenAI · agentes',
   },
   {
